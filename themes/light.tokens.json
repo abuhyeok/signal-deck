@@ -1,0 +1,8 @@
+{
+  "color": {
+    "canvas": { "value": "#f5f5f7" }, "surface": { "value": "#ffffff" },
+    "surfaceRaised": { "value": "#ffffff" }, "text": { "value": "#1d1d1f" },
+    "textMuted": { "value": "#6e6e73" }, "line": { "value": "#d2d2d7" },
+    "accent": { "value": "#0076df" }, "accentSoft": { "value": "#dcebff" }, "success": { "value": "#4f7f00" }
+  }
+}

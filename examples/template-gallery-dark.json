@@ -1,0 +1,17 @@
+{
+  "meta": { "title": "Template Gallery", "year": "2026", "theme": "dark" },
+  "slides": [
+    { "template": "cover", "eyebrow": "COVER / DARK", "title": "Make every\nfirst impression count.", "subtitle": "A focused opening pattern for a concise promise and one clear narrative direction.", "note": "Template 01 · Cover" },
+    { "template": "statement", "eyebrow": "STATEMENT / DARK", "title": "A single idea deserves\nthe whole screen.", "emphasis": "Use this template when the narrative needs\na deliberate pause.", "note": "Template 02 · Statement" },
+    { "template": "cards", "eyebrow": "CARDS / DARK", "title": "Compare a small set\nof ideas at a glance.", "note": "Template 03 · Cards", "cards": [
+      { "label": "01", "title": "Signal", "body": "Give each idea a short, differentiated headline." },
+      { "label": "02", "title": "Structure", "body": "Cards keep comparable content aligned and scannable." },
+      { "label": "03", "title": "Space", "body": "Generous margins make dense thinking easier to absorb." }
+    ] },
+    { "template": "process", "eyebrow": "PROCESS / DARK", "title": "Show the path\nwithout adding noise.", "note": "Template 04 · Process", "steps": [
+      { "label": "STEP 1", "title": "Define", "body": "Frame the decision and the audience." },
+      { "label": "STEP 2", "title": "Compose", "body": "Slot the approved information into a template." },
+      { "label": "STEP 3", "title": "Export", "body": "Generate a consistent presentation PDF." }
+    ] }
+  ]
+}

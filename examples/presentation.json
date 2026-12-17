@@ -1,0 +1,18 @@
+{
+  "meta": { "title": "Presentation Design System", "year": "2026" },
+  "slides": [
+    { "template": "cover", "eyebrow": "PRESENTATION DESIGN SYSTEM", "title": "Clear thinking,\nbeautifully consistent.", "subtitle": "A 16:9 visual language and deterministic template system for AI-assisted presentation output.", "note": "System overview" },
+    { "template": "statement", "eyebrow": "THE PRINCIPLE", "title": "The model writes the message.\nThe system protects the expression.", "emphasis": "Content is flexible.\nThe visual language is not.", "note": "A reliable boundary" },
+    { "template": "cards", "eyebrow": "FOUNDATIONS", "title": "A small set of rules\nmakes every slide feel related.", "note": "Tokens → components → templates", "cards": [
+      { "label": "01", "title": "Deep black canvas", "body": "Quiet contrast keeps attention on the message, while one blue accent creates direction." },
+      { "label": "02", "title": "Confident type scale", "body": "Large, tight display type establishes hierarchy before a word is read." },
+      { "label": "03", "title": "Generous geometry", "body": "A fixed edge, disciplined grid and calm radii create an Apple-inspired rhythm." }
+    ] },
+    { "template": "process", "eyebrow": "SYSTEM FLOW", "title": "Four layers.\nOne dependable output.", "note": "Content is slotted, never styled", "steps": [
+      { "label": "TOKENS", "title": "Visual truth", "body": "Color, typography, spacing and shape remain globally governed." },
+      { "label": "TEMPLATES", "title": "Layout contracts", "body": "Cover, statement, cards and process patterns define fixed slots." },
+      { "label": "CONTENT", "title": "Structured input", "body": "AI or people provide JSON that conforms to explicit character budgets." },
+      { "label": "EXPORT", "title": "Pixel-perfect PDF", "body": "Headless Chromium turns the same source into a ready-to-share PDF." }
+    ] }
+  ]
+}

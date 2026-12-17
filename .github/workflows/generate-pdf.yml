@@ -1,0 +1,39 @@
+name: Generate presentation PDF
+
+on:
+  push:
+    paths:
+      - 'content/source.md'
+      - 'decks/**'
+      - 'src/**'
+      - 'tokens.json'
+      - 'package.json'
+      - '.github/workflows/generate-pdf.yml'
+  workflow_dispatch:
+    inputs:
+      deck_folder:
+        description: 'Folder to generate, for example decks/example'
+        required: true
+        default: 'decks/example'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build -- --input "${{ inputs.deck_folder || 'content' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presentation-pdf
+          path: dist/**/presentation.pdf
+          if-no-files-found: error

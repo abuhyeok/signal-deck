@@ -1,0 +1,22 @@
+{
+  "name": "presentation-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:content": "node src/build-content.mjs",
+    "build:tokens": "node src/build-tokens.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:html": "node src/render-deck.mjs",
+    "gallery": "node scripts/render-template-gallery.mjs",
+    "check:system": "node scripts/check-design-system.mjs",
+    "build": "node export-pdf.mjs",
+    "pptx:verify": "python3 vendor/ppt-master/skills/ppt-master/scripts/attribution_guard.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "dependencies": {
+    "lucide-static": "^1.49.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Presentation DS content contract",
+  "type": "object",
+  "required": ["meta", "slides"],
+  "properties": {
+    "meta": { "type": "object", "required": ["title", "year"], "properties": { "title": {"type":"string", "maxLength":60}, "year": {"type":"string", "maxLength":8} } },
+    "slides": { "type": "array", "minItems": 1, "items": { "oneOf": [
+      { "$ref": "#/$defs/cover" }, { "$ref": "#/$defs/statement" }, { "$ref": "#/$defs/cards" }, { "$ref": "#/$defs/process" }
+    ] } }
+  },
+  "$defs": {
+    "base": { "type":"object", "required":["template","eyebrow","title"], "properties": { "eyebrow":{"type":"string","maxLength":42}, "title":{"type":"string","maxLength":90}, "note":{"type":"string","maxLength":88} } },
+    "cover": { "allOf":[{"$ref":"#/$defs/base"},{"properties":{"template":{"const":"cover"},"subtitle":{"type":"string","maxLength":150}},"required":["subtitle"]}] },
+    "statement": { "allOf":[{"$ref":"#/$defs/base"},{"properties":{"template":{"const":"statement"},"emphasis":{"type":"string","maxLength":45}},"required":["emphasis"]}] },
+    "cards": { "allOf":[{"$ref":"#/$defs/base"},{"properties":{"template":{"const":"cards"},"cards":{"type":"array","minItems":2,"maxItems":4,"items":{"type":"object","required":["label","title","body"],"properties":{"label":{"type":"string","maxLength":10},"title":{"type":"string","maxLength":42},"body":{"type":"string","maxLength":120}}}}},"required":["cards"]}] },
+    "process": { "allOf":[{"$ref":"#/$defs/base"},{"properties":{"template":{"const":"process"},"steps":{"type":"array","minItems":3,"maxItems":5,"items":{"type":"object","required":["label","title","body"],"properties":{"label":{"type":"string","maxLength":16},"title":{"type":"string","maxLength":35},"body":{"type":"string","maxLength":110}}}}},"required":["steps"]}] }
+  }
+}

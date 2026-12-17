@@ -1,0 +1,32 @@
+/* Signal Presentation System — structure. Values are generated from theme tokens. */
+:root { --canvas:#050506; --surface:#101114; --surface-raised:#1a1b20; --text:#f5f5f7; --text-muted:#a6a7ad; --line:#303137; --accent:#8abfff; --accent-soft:#173454; --edge:120px; --gutter:28px; --radius-card:28px; --radius-media:34px; --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--canvas); color:var(--text); font-family:var(--font); word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
+.slide { width:1920px; height:1080px; overflow:hidden; position:relative; display:flex; flex-direction:column; padding:80px var(--edge); page-break-after:always; background:radial-gradient(900px 620px at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 66%),var(--canvas); }
+body[data-theme="light"] .slide { background:radial-gradient(900px 620px at 100% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 66%),var(--canvas); }
+.meta, .footer { display:flex; justify-content:space-between; align-items:center; color:var(--text-muted); font-size:16px; font-weight:650; letter-spacing:.01em; }
+.meta i { display:inline-block; width:9px; height:9px; margin-right:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent); }
+.footer { margin-top:auto; padding-top:20px; border-top:1px solid var(--line); font-size:14px; font-weight:560; }
+.eyebrow { margin:0 0 24px; color:var(--accent); font-size:17px; font-weight:720; letter-spacing:.075em; }
+.display, .title, .quote { margin:0; color:var(--text); font-weight:720; letter-spacing:-.032em; }
+.display { max-width:1480px; font-size:106px; line-height:1.1; }.title { max-width:980px; font-size:66px; line-height:1.14; }.quote { max-width:1420px; font-size:70px; line-height:1.16; }
+.subtitle, .lede { max-width:800px; color:var(--text-muted); letter-spacing:-.026em; line-height:1.32; }.subtitle { margin:38px 0 0; font-size:30px; }.lede { margin:30px 0 0; font-size:25px; }
+.cover-body, .statement { margin:auto 0; }.statement .emphasis { margin:52px 0 0; color:var(--accent); font-size:26px; line-height:1.32; letter-spacing:-.018em; }
+.cards { display:grid; grid-template-columns:repeat(var(--card-count),minmax(0,1fr)); gap:var(--gutter); margin-top:58px; }
+.card { min-height:300px; padding:32px; border:1px solid var(--line); border-radius:var(--radius-card); background:color-mix(in srgb,var(--surface) 92%,transparent); }
+.glyph { display:block; width:28px; height:28px; margin-top:28px; color:var(--accent); }.glyph svg { width:100%; height:100%; stroke:currentColor; }
+.card .label, .step .label { color:var(--accent); font-size:14px; font-weight:750; letter-spacing:.1em; }.card h3, .step h3 { margin:24px 0 16px; color:var(--text); font-size:29px; line-height:1.16; letter-spacing:-.024em; }.card p, .step p { margin:0; color:var(--text-muted); font-size:19px; line-height:1.43; }
+.process { display:grid; grid-template-columns:repeat(var(--step-count),minmax(0,1fr)); gap:16px; flex:1; align-items:center; margin-top:36px; }.step { min-height:306px; padding:32px; border:1px solid var(--line); border-radius:24px; background:var(--surface); }.step:not(:last-child) { box-shadow:22px 0 0 -21px var(--accent); }
+.image-layout { display:grid; grid-template-columns:.76fr 1.24fr; gap:64px; align-items:center; flex:1; }.slide-image { width:100%; height:620px; object-fit:cover; border:1px solid var(--line); border-radius:var(--radius-media); background:var(--surface); }
+@page { size:1920px 1080px; margin:0; } @media print { .slide { break-after:page; } }
+/* Entrance motion — screen only. Enabled by html.motion (set at runtime); never in print, PDF export, gallery capture, or reduced motion. See docs/HTML_DECK_PATTERNS.md#모션 */
+@keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+@keyframes pop { from { opacity:0; transform:translateY(12px) scale(.96); } to { opacity:1; transform:none; } }
+@keyframes zoom { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:none; } }
+@keyframes fromLeft { from { opacity:0; transform:translateX(-32px); } to { opacity:1; transform:none; } }
+html.motion .slide .rise { opacity:0; }
+html.motion .slide.in .rise { animation:var(--anim,rise) .6s cubic-bezier(.25,.1,.25,1) both; animation-delay:var(--d,0s); }
+html.motion .slide.in .rise.slow { animation-duration:.85s; }
+@media print { html.motion .slide .rise { opacity:1; animation:none; } }
+@media (prefers-reduced-motion:reduce) { html.motion .slide .rise { opacity:1; animation:none; } }
